@@ -1,0 +1,51 @@
+/* style.css */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1a1a2e; /* Un fondo oscuro elegante */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+}
+
+h2 {
+    color: #0f3460;
+    background: #e94560;
+    padding: 10px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+button {
+    background-color: #e94560;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.3s;
+    margin-top: 20px;
+}
+
+button:hover {
+    background-color: #ff2e63;
+    transform: scale(1.05); /* Efecto de agrandado al pasar el mouse */
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+#resultado {
+    margin-top: 30px;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #4ecca3; /* Color verde neón para la respuesta */
+    min-height: 50px;
+}

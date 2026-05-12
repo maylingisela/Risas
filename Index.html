@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RISAS</title>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risa-o-Matic 3000</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+            transition: background-color 0.3s;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        h1 { color: #ff4757; }
+
+        #joke-display {
+            font-size: 1.2rem;
+            margin: 20px 0;
+            min-height: 80px;
+            color: #2f3542;
+        }
+
+        button {
+            background-color: #2ed573;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.1s, background-color 0.2s;
+            font-weight: bold;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        button:hover {
+            background-color: #26af61;
+        }
+
+        .emoji {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="emoji" id="emoji-icon">😂</div>
+        <h1>Risa-o-Matic</h1>
+        <p id="joke-display">Presiona el botón para arrepentirte de haber nacido...</p>
+        <button onclick="generarRisa()">¡DAME UN CHISTE!</button>
+    </div>
+
+    <script>
+        const chistes = [
+            "— ¿Qué hace una abeja en el gimnasio? — ¡Zumba!",
+            "— ¿Cómo se dice pañuelo en japonés? — Saka-moko.",
+            "— Papá, ¿qué se siente tener un hijo tan guapo? — No sé hijo, pregúntale a tu abuelo.",
+            "— ¿Por qué los pájaros no usan Facebook? — Porque ya tienen Twitter (X).",
+            "— ¿Qué le dice un jaguar a otro jaguar? — Jaguar you?",
+            "— ¿Cuál es el café más peligroso del mundo? — El ex-preso.",
+            "— ¡Me acaba de picar una serpiente! — ¿Cobra? — ¡No, gratis!",
+            "— Doctor, tengo un problema: nadie me hace caso. — Que pase el siguiente.",
+            "— Hola, ¿está Agustín? — No, estoy incomodín."
+        ];
+
+        const emojis = ["😂", "🤣", "💀", "🤡", "🦒", "🍄"];
+        const colores = ["#dfe6e9", "#fab1a0", "#ffeaa7", "#a29bfe", "#81ecec"];
+
+        function generarRisa() {
+            const display = document.getElementById('joke-display');
+            const emojiIcon = document.getElementById('emoji-icon');
+            
+            // Elegir chiste aleatorio
+            const randomJoke = chistes[Math.floor(Math.random() * chistes.length)];
+            
+            // Elegir color y emoji aleatorio
+            const randomColor = colores[Math.floor(Math.random() * colores.length)];
+            const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+
+            // Aplicar cambios
+            display.innerText = randomJoke;
+            emojiIcon.innerText = randomEmoji;
+            document.body.style.backgroundColor = randomColor;
+
+            // Un pequeño efecto de vibración al texto
+            display.style.transform = "scale(1.05)";
+            setTimeout(() => display.style.transform = "scale(1)", 100);
+        }
+    </script>
+</body>
+</html>
+</body>
+</html>
+
